@@ -52,14 +52,6 @@ export function AuthPanel() {
         </ul>
 
         <GoogleSignInButton />
-
-        <p className="mt-4 flex items-start gap-2 text-[11px] leading-[1.6] text-[#8B8E95]">
-          <Icon icon={LockIcon} size={14} className="mt-0.5 shrink-0" />
-          <span>
-            We only use your Google name, email and photo to set up your membership.{" "}
-            <strong className="font-medium text-brand-ink">No investment opportunity is guaranteed.</strong>
-          </span>
-        </p>
       </div>
 
       <footer className="pb-safe flex items-center justify-between gap-4 border-t border-brand-stroke pt-5 font-mono text-[9px] tracking-[0.015em] text-[#888B90]">
