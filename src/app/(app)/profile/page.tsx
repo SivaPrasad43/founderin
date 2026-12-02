@@ -3,11 +3,10 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft01Icon } from "@hugeicons/core-free-icons"
 import { PageIntro } from "@/components/app/page-intro"
-import { MemberAvatar } from "@/components/app/user-menu"
 import { Icon } from "@/components/icon"
-import { RoleForm } from "@/components/onboarding/role-form"
+import { ProfileForm } from "@/components/onboarding/profile-form"
 import { Skeleton } from "@/components/ui/skeleton"
-import { updateRole } from "@/features/profile/actions"
+import { updateProfile } from "@/features/profile/actions"
 import { requireOnboardedProfile } from "@/features/profile/queries"
 import { ROUTES } from "@/lib/routes"
 
@@ -30,7 +29,7 @@ export default function ProfilePage() {
             Your profile<span className="text-brand-orange">.</span>
           </>
         }
-        description="Your name and photo come from your Google account. Update how you take part below."
+        description="Update your photo, contact details and how you take part."
       />
       <Suspense fallback={<Skeleton className="h-[480px] rounded-[6px]" />}>
         <ProfileContent />
@@ -41,24 +40,23 @@ export default function ProfilePage() {
 
 async function ProfileContent() {
   const profile = await requireOnboardedProfile()
-  const name = profile.full_name || profile.email || "Member"
   return (
     <div className="grid gap-4">
-      <section
-        aria-label="Google account"
-        className="flex items-center gap-4 rounded-[6px] border border-brand-stroke bg-white p-5 sm:p-6"
-      >
-        <MemberAvatar name={name} avatarUrl={profile.avatar_url} className="size-14" />
-        <div className="min-w-0">
-          <p className="truncate text-[15px] font-medium text-brand-ink">{name}</p>
-          <p className="truncate text-[13px] text-brand-muted">{profile.email}</p>
-        </div>
-      </section>
-      <section aria-label="Role" className="rounded-[6px] border border-brand-stroke bg-white p-5 sm:p-8">
-        <RoleForm
-          action={updateRole}
+      {profile.email && (
+        <p className="text-[13px] text-brand-muted">
+          Signed in with Google as <span className="font-medium text-brand-ink">{profile.email}</span>
+        </p>
+      )}
+      <section aria-label="Profile" className="rounded-[6px] border border-brand-stroke bg-white p-5 sm:p-8">
+        <ProfileForm
+          action={updateProfile}
           submitLabel="Save changes"
+          userId={profile.id}
           defaults={{
+            fullName: profile.full_name,
+            phone: profile.phone,
+            avatarUrl: profile.avatar_url,
+            googleAvatarUrl: profile.google_avatar_url,
             role: profile.role,
             investorType: profile.investor_type,
             specialty: profile.specialty,

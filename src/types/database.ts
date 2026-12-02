@@ -1,7 +1,7 @@
 /**
  * Supabase types. Regenerate after schema changes:
  *   pnpm db:types
- * Hand-written to match supabase/migrations/0001_profiles.sql.
+ * Hand-written to match supabase/migrations/0001_profiles.sql + 0002_profile_registration.sql.
  */
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
@@ -14,6 +14,8 @@ export type Database = {
           email: string | null
           full_name: string | null
           avatar_url: string | null
+          google_avatar_url: string | null
+          phone: string | null
           role: Database["public"]["Enums"]["member_role"] | null
           investor_type: string | null
           specialty: string | null
@@ -27,6 +29,8 @@ export type Database = {
           email?: string | null
           full_name?: string | null
           avatar_url?: string | null
+          google_avatar_url?: string | null
+          phone?: string | null
           role?: Database["public"]["Enums"]["member_role"] | null
           investor_type?: string | null
           specialty?: string | null
@@ -40,6 +44,8 @@ export type Database = {
           email?: string | null
           full_name?: string | null
           avatar_url?: string | null
+          google_avatar_url?: string | null
+          phone?: string | null
           role?: Database["public"]["Enums"]["member_role"] | null
           investor_type?: string | null
           specialty?: string | null

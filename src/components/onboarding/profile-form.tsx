@@ -20,7 +20,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import type { RoleFormState } from "@/features/profile/schema"
+import { AvatarPicker } from "@/components/onboarding/avatar-picker"
+import { PhoneField } from "@/components/onboarding/phone-field"
+import type { ProfileFormState } from "@/features/profile/schema"
 import {
   INVESTOR_TYPES,
   MEMBER_ROLES,
@@ -37,19 +39,26 @@ const ROLE_ICONS = {
   mentor: TeacherIcon,
 } satisfies Record<MemberRole, unknown>
 
-type RoleFormProps = {
-  action: (prev: RoleFormState, formData: FormData) => Promise<RoleFormState>
+type ProfileFormProps = {
+  action: (prev: ProfileFormState, formData: FormData) => Promise<ProfileFormState>
   submitLabel: string
+  userId: string
   defaults?: {
+    fullName?: string | null
+    phone?: string | null
+    avatarUrl?: string | null
+    googleAvatarUrl?: string | null
     role?: MemberRole | null
     investorType?: string | null
     specialty?: string | null
   }
 }
 
-export function RoleForm({ action, submitLabel, defaults }: RoleFormProps) {
+export function ProfileForm({ action, submitLabel, userId, defaults }: ProfileFormProps) {
   const [state, formAction, pending] = useActionState(action, { ok: false })
   const [role, setRole] = useState<MemberRole | undefined>(defaults?.role ?? undefined)
+  const [fullName, setFullName] = useState(defaults?.fullName ?? "")
+  const [uploading, setUploading] = useState(false)
 
   useEffect(() => {
     if (!state.message) return
@@ -59,6 +68,40 @@ export function RoleForm({ action, submitLabel, defaults }: RoleFormProps) {
 
   return (
     <form action={formAction} className="grid gap-6" noValidate>
+      <AvatarPicker
+        userId={userId}
+        name={fullName}
+        defaultUrl={defaults?.avatarUrl ?? null}
+        googleUrl={defaults?.googleAvatarUrl ?? null}
+        error={state.fieldErrors?.avatarUrl}
+        onUploadingChange={setUploading}
+      />
+
+      <div className="grid gap-2.5">
+        <Label htmlFor="fullName" className="text-[12px] font-medium text-[#494C50]">
+          Full name
+        </Label>
+        <input
+          id="fullName"
+          name="fullName"
+          type="text"
+          autoComplete="name"
+          value={fullName}
+          onChange={(e) => setFullName(e.target.value)}
+          maxLength={80}
+          aria-invalid={Boolean(state.fieldErrors?.fullName)}
+          aria-describedby={state.fieldErrors?.fullName ? "fullName-error" : undefined}
+          className="h-11 w-full rounded-[3px] border border-input bg-white px-3 text-[13px] text-brand-ink outline-none transition-colors placeholder:text-brand-muted/70 focus-visible:border-brand-blue aria-invalid:border-destructive"
+        />
+        {state.fieldErrors?.fullName && (
+          <p id="fullName-error" className="text-[12px] text-destructive">
+            {state.fieldErrors.fullName}
+          </p>
+        )}
+      </div>
+
+      <PhoneField defaultValue={defaults?.phone} error={state.fieldErrors?.phone} />
+
       <fieldset className="grid gap-3">
         <legend className="mb-3 text-[12px] font-medium text-[#494C50]">I am a…</legend>
         <RadioGroup
@@ -124,7 +167,7 @@ export function RoleForm({ action, submitLabel, defaults }: RoleFormProps) {
 
       <button
         type="submit"
-        disabled={pending}
+        disabled={pending || uploading}
         aria-busy={pending}
         className="group flex h-13 w-full items-center justify-between rounded-[3px] border border-brand-blue bg-brand-blue px-4 text-[13px] font-semibold text-white transition-[background-color,transform] hover:-translate-y-px hover:bg-brand-blue-dark active:translate-y-0 disabled:cursor-wait disabled:opacity-80 disabled:hover:translate-y-0 sm:w-auto sm:min-w-[260px] sm:gap-10"
       >
