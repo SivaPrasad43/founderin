@@ -50,7 +50,7 @@ cp .env.example .env.local
 ### 2. Supabase
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. **SQL Editor** → run `supabase/migrations/0001_profiles.sql`.
+2. **SQL Editor** → run every file in `supabase/migrations/` in order (`0001_…`, `0002_…`, `0003_…`).
 3. **Project Settings → API** → copy URL + publishable/anon key into `.env.local`.
 4. **Authentication → URL Configuration**
    - Site URL: `http://localhost:3000` (your production URL later)
@@ -70,6 +70,26 @@ Set `WHATSAPP_COMMUNITY_URL` in `.env.local` to your invite link (`https://chat.
 
 ```bash
 pnpm dev
+```
+
+### 6. Admins
+
+Admins see a **Dashboard** link in the header and can browse every member at `/admin`.
+Access is managed in the Supabase **SQL Editor** only. The user must have signed in once and finished onboarding.
+
+```sql
+-- make admin
+insert into public.admins (user_id, note)
+select id, 'founder team' from public.profiles where email = 'someone@example.com'
+on conflict do nothing;
+
+-- remove admin
+delete from public.admins
+where user_id = (select id from public.profiles where email = 'someone@example.com');
+
+-- list admins
+select p.email, a.granted_at, a.note
+from public.admins a join public.profiles p on p.id = a.user_id;
 ```
 
 ## Scripts

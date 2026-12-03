@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Logout01Icon, UserIcon } from "@hugeicons/core-free-icons"
+import { DashboardSquare01Icon, Logout01Icon, UserIcon } from "@hugeicons/core-free-icons"
 import { Icon } from "@/components/icon"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import {
@@ -20,11 +20,13 @@ export function UserMenu({
   email,
   avatarUrl,
   onboarded,
+  isAdmin = false,
 }: {
   name: string
   email: string | null
   avatarUrl: string | null
   onboarded: boolean
+  isAdmin?: boolean
 }) {
   return (
     <DropdownMenu>
@@ -45,6 +47,14 @@ export function UserMenu({
         <DropdownMenuSeparator />
         {onboarded && (
           <>
+            {isAdmin && (
+              <DropdownMenuItem asChild>
+                <Link href={ROUTES.admin}>
+                  <Icon icon={DashboardSquare01Icon} size={16} />
+                  Dashboard
+                </Link>
+              </DropdownMenuItem>
+            )}
             <DropdownMenuItem asChild>
               <Link href={ROUTES.profile}>
                 <Icon icon={UserIcon} size={16} />

@@ -1,7 +1,10 @@
 import { Suspense } from "react"
 import Link from "next/link"
+import { DashboardSquare01Icon } from "@hugeicons/core-free-icons"
 import { Logo } from "@/components/brand/logo"
+import { Icon } from "@/components/icon"
 import { Skeleton } from "@/components/ui/skeleton"
+import { isCurrentUserAdmin } from "@/features/admin/queries"
 import { getCurrentProfile } from "@/features/profile/queries"
 import { ROUTES } from "@/lib/routes"
 import { UserMenu } from "./user-menu"
@@ -24,12 +27,27 @@ export function AppHeader() {
 async function HeaderUser() {
   const profile = await getCurrentProfile()
   if (!profile) return null
+  const onboarded = Boolean(profile.onboarded_at)
+  const isAdmin = onboarded && (await isCurrentUserAdmin())
   return (
-    <UserMenu
-      name={profile.full_name || profile.email || "Member"}
-      email={profile.email}
-      avatarUrl={profile.avatar_url}
-      onboarded={Boolean(profile.onboarded_at)}
-    />
+    <div className="flex items-center gap-2 sm:gap-3">
+      {isAdmin && (
+        <Link
+          href={ROUTES.admin}
+          aria-label="Dashboard"
+          className="inline-flex h-9 items-center gap-2 rounded-[3px] border border-brand-stroke bg-white px-2.5 text-[13px] font-medium text-brand-ink transition-colors hover:border-brand-blue/50 hover:text-brand-blue sm:px-3"
+        >
+          <Icon icon={DashboardSquare01Icon} size={16} />
+          <span className="hidden sm:inline">Dashboard</span>
+        </Link>
+      )}
+      <UserMenu
+        name={profile.full_name || profile.email || "Member"}
+        email={profile.email}
+        avatarUrl={profile.avatar_url}
+        onboarded={onboarded}
+        isAdmin={isAdmin}
+      />
+    </div>
   )
 }

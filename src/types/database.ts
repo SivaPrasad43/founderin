@@ -1,7 +1,7 @@
 /**
  * Supabase types. Regenerate after schema changes:
  *   pnpm db:types
- * Hand-written to match supabase/migrations/0001_profiles.sql + 0002_profile_registration.sql.
+ * Hand-written to match supabase/migrations/0001_profiles.sql, 0002_profile_registration.sql, 0003_admins.sql.
  */
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
@@ -56,9 +56,36 @@ export type Database = {
         }
         Relationships: []
       }
+      admins: {
+        Row: {
+          user_id: string
+          granted_at: string
+          note: string | null
+        }
+        Insert: {
+          user_id: string
+          granted_at?: string
+          note?: string | null
+        }
+        Update: {
+          user_id?: string
+          granted_at?: string
+          note?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: Record<string, never>
-    Functions: Record<string, never>
+    Functions: {
+      is_admin: {
+        Args: Record<string, never>
+        Returns: boolean
+      }
+      admin_member_stats: {
+        Args: Record<string, never>
+        Returns: Json
+      }
+    }
     Enums: {
       member_role: "founder" | "investor" | "associate" | "mentor"
     }
