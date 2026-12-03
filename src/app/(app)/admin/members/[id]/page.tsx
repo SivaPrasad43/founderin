@@ -1,7 +1,7 @@
 import { Suspense } from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowLeft01Icon } from "@hugeicons/core-free-icons"
+import { ArrowLeft01Icon, Call02Icon, Mail01Icon, WhatsappIcon } from "@hugeicons/core-free-icons"
 import {
   formatDateTime,
   formatPhone,
@@ -54,16 +54,31 @@ async function MemberDetail({ params, searchParams }: Props) {
       </Link>
 
       <section className="rounded-[6px] border border-brand-stroke bg-white">
-        <header className="flex items-center gap-4 border-b border-brand-stroke p-5 sm:p-6">
-          <MemberAvatar name={name} avatarUrl={member.avatar_url} className="size-16" />
-          <div className="min-w-0 flex-1">
-            <h1 className="truncate text-[20px] font-[450] text-brand-ink">{name}</h1>
-            <p className="truncate text-[13px] text-brand-muted">{member.email ?? "—"}</p>
+        <header className="flex flex-col items-center gap-3 border-b border-brand-stroke p-5 text-center sm:flex-row sm:gap-4 sm:p-6 sm:text-left">
+          <MemberAvatar name={name} avatarUrl={member.avatar_url} className="size-20 sm:size-16" />
+          <div className="grid min-w-0 flex-1 justify-items-center gap-1 sm:justify-items-start">
+            <h1 className="max-w-full truncate text-[20px] font-[450] text-brand-ink">{name}</h1>
+            <p className="max-w-full truncate text-[13px] text-brand-muted">
+              {[roleLabel(member.role), detail].filter((v) => v && v !== "—").join(" · ") || "No role yet"}
+            </p>
           </div>
           <StatusBadge registered={Boolean(member.onboarded_at)} />
         </header>
 
-        <dl className="grid gap-x-6 gap-y-4 p-5 text-[13px] sm:grid-cols-2 sm:p-6">
+        {(member.phone || member.email) && (
+          <div className="grid grid-cols-3 gap-2 border-b border-brand-stroke p-4 sm:hidden">
+            <ContactAction href={member.phone ? `tel:${member.phone}` : null} icon={Call02Icon} label="Call" />
+            <ContactAction
+              href={member.phone ? `https://wa.me/${member.phone.replace(/\D/g, "")}` : null}
+              icon={WhatsappIcon}
+              label="WhatsApp"
+              external
+            />
+            <ContactAction href={member.email ? `mailto:${member.email}` : null} icon={Mail01Icon} label="Email" />
+          </div>
+        )}
+
+        <dl className="grid gap-x-6 gap-y-4 p-5 text-[14px] sm:grid-cols-2 sm:p-6 sm:text-[13px]">
           <Field label="Phone">
             {member.phone ? (
               <a href={`tel:${member.phone}`} className="text-brand-blue tabular-nums hover:underline">
@@ -94,6 +109,39 @@ async function MemberDetail({ params, searchParams }: Props) {
         </dl>
       </section>
     </>
+  )
+}
+
+function ContactAction({
+  href,
+  icon,
+  label,
+  external,
+}: {
+  href: string | null
+  icon: typeof Call02Icon
+  label: string
+  external?: boolean
+}) {
+  const className =
+    "flex h-14 flex-col items-center justify-center gap-1 rounded-[4px] border border-brand-stroke text-[11px] font-medium"
+  if (!href) {
+    return (
+      <span aria-disabled className={`${className} text-brand-muted opacity-50`}>
+        <Icon icon={icon} size={18} />
+        {label}
+      </span>
+    )
+  }
+  return (
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className={`${className} bg-white text-brand-ink transition-colors active:bg-brand-tint`}
+    >
+      <Icon icon={icon} size={18} className="text-brand-blue" />
+      {label}
+    </a>
   )
 }
 

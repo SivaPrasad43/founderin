@@ -21,6 +21,8 @@ export function MemberFilters({ params }: { params: MemberListParams }) {
   const pathname = usePathname()
   const [pending, startTransition] = useTransition()
   const [q, setQ] = useState(params.q)
+  const hasFilters = Boolean(params.q || params.role || params.status)
+
   function navigate(next: Partial<MemberListParams>) {
     // Any filter change resets to page 1.
     const merged = { ...params, ...next, page: 1 }
@@ -44,9 +46,9 @@ export function MemberFilters({ params }: { params: MemberListParams }) {
         e.preventDefault()
         navigate({ q: q.trim() })
       }}
-      className="grid gap-2.5 sm:grid-cols-[1fr_180px_180px]"
+      className="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_180px_180px] sm:gap-2.5"
     >
-      <label className="relative">
+      <label className="relative col-span-2 sm:col-span-1">
         <span className="sr-only">Search members</span>
         <Icon
           icon={pending ? Loading03Icon : Search01Icon}
@@ -59,7 +61,7 @@ export function MemberFilters({ params }: { params: MemberListParams }) {
           onChange={(e) => setQ(e.target.value)}
           maxLength={80}
           placeholder="Search name, email or phone"
-          className="h-11 w-full rounded-[3px] border border-input bg-white pr-3 pl-9 text-[13px] text-brand-ink outline-none transition-colors placeholder:text-brand-muted/70 focus-visible:border-brand-blue"
+          className="h-11 w-full rounded-[3px] border border-input bg-white pr-3 pl-9 text-[16px] text-brand-ink sm:text-[13px] outline-none transition-colors placeholder:text-brand-muted/70 focus-visible:border-brand-blue"
         />
       </label>
 
@@ -67,7 +69,7 @@ export function MemberFilters({ params }: { params: MemberListParams }) {
         value={params.role ?? ALL}
         onValueChange={(v) => navigate({ role: v === ALL ? undefined : (v as MemberRole) })}
       >
-        <SelectTrigger aria-label="Role" className="h-11 w-full rounded-[3px] bg-white text-[13px] data-[size=default]:h-11">
+        <SelectTrigger aria-label="Role" className="h-11 w-full rounded-[3px] bg-white text-[14px] data-[size=default]:h-11 sm:text-[13px]">
           <SelectValue />
         </SelectTrigger>
         <SelectContent position="popper">
@@ -84,7 +86,7 @@ export function MemberFilters({ params }: { params: MemberListParams }) {
         value={params.status ?? ALL}
         onValueChange={(v) => navigate({ status: v === ALL ? undefined : (v as MemberStatus) })}
       >
-        <SelectTrigger aria-label="Status" className="h-11 w-full rounded-[3px] bg-white text-[13px] data-[size=default]:h-11">
+        <SelectTrigger aria-label="Status" className="h-11 w-full rounded-[3px] bg-white text-[14px] data-[size=default]:h-11 sm:text-[13px]">
           <SelectValue />
         </SelectTrigger>
         <SelectContent position="popper">
@@ -93,6 +95,22 @@ export function MemberFilters({ params }: { params: MemberListParams }) {
           <SelectItem value="incomplete">Incomplete</SelectItem>
         </SelectContent>
       </Select>
+
+      {hasFilters && (
+        <div className="col-span-2 flex items-center justify-between text-[12px] sm:col-span-3">
+          <span className="text-brand-muted">Filters applied</span>
+          <button
+            type="button"
+            onClick={() => {
+              setQ("")
+              navigate({ q: "", role: undefined, status: undefined })
+            }}
+            className="-my-2 py-2 font-medium text-brand-blue hover:underline"
+          >
+            Clear all
+          </button>
+        </div>
+      )}
     </form>
   )
 }
