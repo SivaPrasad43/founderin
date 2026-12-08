@@ -27,7 +27,7 @@ export function JoinCommunityButton({ joined }: { joined: boolean }) {
     >
       <span className="flex items-center gap-3">
         <Icon icon={WhatsappIcon} size={20} />
-        {joined ? "Open WhatsApp community" : "Join the WhatsApp community"}
+        {joined ? "Open WhatsApp community" : "Join WhatsApp Community"}
       </span>
       <Icon
         icon={ArrowUpRight01Icon}

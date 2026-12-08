@@ -4,8 +4,9 @@ import Link from "next/link"
 import { ArrowLeft01Icon, Call02Icon, Mail01Icon, WhatsappIcon } from "@hugeicons/core-free-icons"
 import {
   formatDateTime,
+  formatLocation,
   formatPhone,
-  roleDetailLabel,
+  optionLabel,
   roleLabel,
 } from "@/components/admin/format"
 import { StatusBadge } from "@/components/admin/status-badge"
@@ -13,6 +14,7 @@ import { MemberAvatar } from "@/components/app/user-menu"
 import { Icon } from "@/components/icon"
 import { Skeleton } from "@/components/ui/skeleton"
 import { getMember } from "@/features/admin/queries"
+import { BUSINESS_ROLES, BUSINESS_STAGES, INDUSTRIES, LOOKING_FOR, type MemberRole } from "@/lib/constants"
 import { ROUTES, safeNextPath } from "@/lib/routes"
 
 export const metadata: Metadata = { title: "Member", robots: { index: false } }
@@ -41,7 +43,9 @@ async function MemberDetail({ params, searchParams }: Props) {
   const backHref = back.startsWith(ROUTES.admin) ? back : ROUTES.admin
 
   const name = member.full_name || member.email || "Member"
-  const detail = roleDetailLabel(member.investor_type, member.specialty)
+  const business = BUSINESS_ROLES.includes(member.role as MemberRole)
+  const labels = (options: Parameters<typeof optionLabel>[0], values: string[] | null) =>
+    values?.map((v) => optionLabel(options, v)).join(", ") || "—"
 
   return (
     <>
@@ -59,7 +63,7 @@ async function MemberDetail({ params, searchParams }: Props) {
           <div className="grid min-w-0 flex-1 justify-items-center gap-1 sm:justify-items-start">
             <h1 className="max-w-full truncate text-[20px] font-[450] text-brand-ink">{name}</h1>
             <p className="max-w-full truncate text-[13px] text-brand-muted">
-              {[roleLabel(member.role), detail].filter((v) => v && v !== "—").join(" · ") || "No role yet"}
+              {member.role ? roleLabel(member.role) : "No role yet"}
             </p>
           </div>
           <StatusBadge registered={Boolean(member.onboarded_at)} />
@@ -98,7 +102,38 @@ async function MemberDetail({ params, searchParams }: Props) {
             )}
           </Field>
           <Field label="Role">{roleLabel(member.role)}</Field>
-          <Field label={member.investor_type ? "Investor type" : "Expertise"}>{detail ?? "—"}</Field>
+          <Field label="Location">{formatLocation(member.city, member.country)}</Field>
+          {business && (
+            <>
+              <Field label="Business name">{member.business_name ?? "—"}</Field>
+              <Field label="Industry">{member.industry ? optionLabel(INDUSTRIES, member.industry) : "—"}</Field>
+              <Field label="Business stage" wide>
+                {member.business_stage ? optionLabel(BUSINESS_STAGES, member.business_stage) : "—"}
+              </Field>
+              <Field label="About" wide>
+                <span className="whitespace-pre-line">{member.business_about ?? "—"}</span>
+              </Field>
+              <Field label="Website / social" wide>
+                <ExternalLink url={member.website} />
+              </Field>
+            </>
+          )}
+          {member.role === "investor" && (
+            <>
+              <Field label="Organisation">{member.organisation ?? "—"}</Field>
+              <Field label="Investment sectors" wide>{labels(INDUSTRIES, member.investment_sectors)}</Field>
+            </>
+          )}
+          {member.role === "associate" && (
+            <>
+              <Field label="Expertise">{member.specialty ?? "—"}</Field>
+              <Field label="LinkedIn / portfolio" wide>
+                <ExternalLink url={member.linkedin_url} />
+              </Field>
+            </>
+          )}
+          <Field label="Looking for" wide>{labels(LOOKING_FOR, member.looking_for)}</Field>
+          <Field label="Accepted terms">{formatDateTime(member.terms_accepted_at)}</Field>
           <Field label="Signed up">{formatDateTime(member.created_at)}</Field>
           <Field label="Registered">{formatDateTime(member.onboarded_at)}</Field>
           <Field label="Joined community">{formatDateTime(member.community_joined_at)}</Field>
@@ -109,6 +144,17 @@ async function MemberDetail({ params, searchParams }: Props) {
         </dl>
       </section>
     </>
+  )
+}
+
+/** Members can write this column through the API, so only link http(s) values. */
+function ExternalLink({ url }: { url: string | null }) {
+  if (!url) return "—"
+  if (!/^https?:\/\//i.test(url)) return <span className="break-all">{url}</span>
+  return (
+    <a href={url} target="_blank" rel="noopener noreferrer" className="break-all text-brand-blue hover:underline">
+      {url}
+    </a>
   )
 }
 

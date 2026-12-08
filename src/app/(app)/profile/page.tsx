@@ -42,25 +42,13 @@ async function ProfileContent() {
   const profile = await requireOnboardedProfile()
   return (
     <div className="grid gap-4">
-      {profile.email && (
-        <p className="text-[13px] text-brand-muted">
-          Signed in with Google as <span className="font-medium text-brand-ink">{profile.email}</span>
-        </p>
-      )}
       <section aria-label="Profile" className="rounded-[6px] border border-brand-stroke bg-white p-5 sm:p-8">
         <ProfileForm
           action={updateProfile}
           submitLabel="Save changes"
           userId={profile.id}
-          defaults={{
-            fullName: profile.full_name,
-            phone: profile.phone,
-            avatarUrl: profile.avatar_url,
-            googleAvatarUrl: profile.google_avatar_url,
-            role: profile.role,
-            investorType: profile.investor_type,
-            specialty: profile.specialty,
-          }}
+          email={profile.email}
+          profile={profile}
         />
       </section>
     </div>

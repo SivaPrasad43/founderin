@@ -6,6 +6,7 @@ import { Icon } from "@/components/icon"
 import { Skeleton } from "@/components/ui/skeleton"
 import { isCurrentUserAdmin } from "@/features/admin/queries"
 import { getCurrentProfile } from "@/features/profile/queries"
+import { isProfileComplete } from "@/features/profile/schema"
 import { ROUTES } from "@/lib/routes"
 import { UserMenu } from "./user-menu"
 
@@ -27,7 +28,7 @@ export function AppHeader() {
 async function HeaderUser() {
   const profile = await getCurrentProfile()
   if (!profile) return null
-  const onboarded = Boolean(profile.onboarded_at)
+  const onboarded = isProfileComplete(profile)
   const isAdmin = onboarded && (await isCurrentUserAdmin())
   return (
     <div className="flex items-center gap-2 sm:gap-3">

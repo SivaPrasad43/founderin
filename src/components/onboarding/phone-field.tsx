@@ -24,11 +24,11 @@ import { cn } from "@/lib/utils"
 
 type Country = { code: CountryCode; name: string; dial: string; flag: string }
 
-function flagEmoji(code: string) {
+export function flagEmoji(code: string) {
   return String.fromCodePoint(...[...code].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65))
 }
 
-function useCountries(): Country[] {
+export function useCountries(): Country[] {
   return useMemo(() => {
     const names = new Intl.DisplayNames(["en"], { type: "region" })
     return getCountries()
@@ -62,7 +62,7 @@ export function PhoneField({ defaultValue, error }: { defaultValue?: string | nu
   return (
     <div className="grid gap-2.5">
       <Label htmlFor="phoneNumber" className="text-[12px] font-medium text-[#494C50]">
-        Phone number
+        WhatsApp Number
       </Label>
       <div className="flex gap-2">
         <Popover open={open} onOpenChange={setOpen}>

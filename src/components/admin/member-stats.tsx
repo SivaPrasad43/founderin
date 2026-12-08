@@ -19,7 +19,7 @@ export function MemberStats({ stats }: { stats: Stats }) {
       ))}
       <div className="col-span-3 rounded-[6px] border border-brand-stroke bg-white p-3 sm:p-4 lg:col-span-1">
         <p className="text-[10px] tracking-wide text-brand-muted uppercase sm:text-[11px]">Registered by role</p>
-        <dl className="mt-2 grid grid-cols-4 gap-1.5 sm:gap-2">
+        <dl className="mt-2 grid grid-cols-3 gap-1.5 sm:gap-2">
           {MEMBER_ROLES.map((r) => (
             <div key={r} className="min-w-0 rounded-[4px] bg-brand-canvas px-2 py-1.5 lg:bg-transparent lg:p-0">
               <dt className="truncate text-[10px] text-brand-muted sm:text-[11px]">{ROLE_META[r].short}</dt>

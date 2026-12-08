@@ -7,6 +7,9 @@ export const ROUTES = {
   authError: "/auth/error",
   communityJoin: "/community/join",
   admin: "/admin",
+  welcome: "/welcome",
+  terms: "/terms",
+  privacy: "/privacy",
 } as const
 
 export const adminMemberPath = (id: string) => `${ROUTES.admin}/members/${id}`
@@ -17,6 +20,7 @@ export const PROTECTED_PREFIXES = [
   ROUTES.onboarding,
   ROUTES.profile,
   ROUTES.admin,
+  ROUTES.welcome,
   "/community",
 ] as const
 

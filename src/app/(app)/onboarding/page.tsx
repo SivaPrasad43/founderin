@@ -5,6 +5,7 @@ import { PageIntro } from "@/components/app/page-intro"
 import { ProfileForm } from "@/components/onboarding/profile-form"
 import { Skeleton } from "@/components/ui/skeleton"
 import { completeOnboarding } from "@/features/profile/actions"
+import { isProfileComplete } from "@/features/profile/schema"
 import { requireProfile } from "@/features/profile/queries"
 import { ROUTES } from "@/lib/routes"
 
@@ -34,21 +35,14 @@ export default function OnboardingPage() {
 
 async function OnboardingForm() {
   const profile = await requireProfile()
-  if (profile.onboarded_at) redirect(ROUTES.home)
+  if (isProfileComplete(profile)) redirect(ROUTES.home)
   return (
     <ProfileForm
       action={completeOnboarding}
-      submitLabel="Continue to community"
+      submitLabel="Complete Registration"
       userId={profile.id}
-      defaults={{
-        fullName: profile.full_name,
-        phone: profile.phone,
-        avatarUrl: profile.avatar_url,
-        googleAvatarUrl: profile.google_avatar_url,
-        role: profile.role,
-        investorType: profile.investor_type,
-        specialty: profile.specialty,
-      }}
+      email={profile.email}
+      profile={profile}
     />
   )
 }
@@ -64,7 +58,7 @@ function FormSkeleton() {
       <Skeleton className="h-11 w-full rounded-[3px]" />
       <Skeleton className="mt-3 h-4 w-20" />
       <div className="grid gap-2.5 sm:grid-cols-2">
-        {Array.from({ length: 4 }).map((_, i) => (
+        {Array.from({ length: 6 }).map((_, i) => (
           <Skeleton key={i} className="h-[88px] rounded-[4px]" />
         ))}
       </div>

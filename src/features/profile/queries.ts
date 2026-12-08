@@ -5,6 +5,7 @@ import { connection } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { ROUTES } from "@/lib/routes"
 import type { Profile } from "@/types/database"
+import { isProfileComplete } from "./schema"
 
 /**
  * Data Access Layer for the signed-in member.
@@ -34,6 +35,6 @@ export async function requireProfile(): Promise<Profile> {
 /** Signed-in member who has finished onboarding, or redirect. */
 export async function requireOnboardedProfile(): Promise<Profile> {
   const profile = await requireProfile()
-  if (!profile.onboarded_at) redirect(ROUTES.onboarding)
+  if (!isProfileComplete(profile)) redirect(ROUTES.onboarding)
   return profile
 }

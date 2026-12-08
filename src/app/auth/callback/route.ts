@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server"
+import { isProfileComplete } from "@/features/profile/schema"
 import { createClient } from "@/lib/supabase/server"
 import { ROUTES, safeNextPath } from "@/lib/routes"
 
@@ -17,6 +18,7 @@ export async function GET(request: NextRequest) {
   const supabase = await createClient()
   const { data, error } = await supabase.auth.exchangeCodeForSession(code)
   if (error || !data.user) {
+    console.error("auth code exchange failed:", error?.code, error?.message)
     const url = new URL(ROUTES.authError, origin)
     url.searchParams.set("reason", "exchange")
     return NextResponse.redirect(url)
@@ -24,11 +26,11 @@ export async function GET(request: NextRequest) {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("onboarded_at")
+    .select("onboarded_at, terms_accepted_at")
     .eq("id", data.user.id)
     .maybeSingle()
 
-  const destination = profile?.onboarded_at
+  const destination = isProfileComplete(profile)
     ? safeNextPath(searchParams.get("next"), ROUTES.home)
     : ROUTES.onboarding
 

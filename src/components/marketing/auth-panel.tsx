@@ -7,7 +7,7 @@ import { InfoDialog } from "./info-dialog"
 const PERKS = [
   "Founding member access to the WhatsApp community",
   "Early say in what FounderIn builds next",
-  "One account for founders, investors, associates & mentors",
+  "One account for founders, business owners, investors & professionals",
 ]
 
 export function AuthPanel() {

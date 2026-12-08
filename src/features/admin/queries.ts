@@ -29,7 +29,7 @@ export async function requireAdmin() {
 }
 
 const MEMBER_LIST_COLUMNS =
-  "id, full_name, email, phone, avatar_url, role, investor_type, specialty, onboarded_at, created_at" as const
+  "id, full_name, email, phone, avatar_url, role, onboarded_at, created_at" as const
 
 /** Escape PostgREST `or()` / LIKE special characters in user search input. */
 function escapeSearch(q: string) {

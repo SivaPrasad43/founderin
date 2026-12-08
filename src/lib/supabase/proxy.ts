@@ -9,6 +9,13 @@ import { PROTECTED_PREFIXES, ROUTES } from "@/lib/routes"
  * route gating. Real authorization still happens in the DAL / RLS.
  */
 export async function updateSession(request: NextRequest) {
+  // Supabase falls back to the Site URL root (/?code=) when redirectTo isn't allow-listed.
+  if (request.nextUrl.pathname === ROUTES.landing && request.nextUrl.searchParams.has("code")) {
+    const url = request.nextUrl.clone()
+    url.pathname = ROUTES.authCallback
+    return NextResponse.redirect(url)
+  }
+
   let response = NextResponse.next({ request })
 
   const supabase = createServerClient<Database>(

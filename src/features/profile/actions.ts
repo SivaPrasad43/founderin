@@ -14,14 +14,12 @@ import {
 } from "./schema"
 
 function readProfileForm(formData: FormData) {
+  // Empty and absent both mean "not provided".
+  const single = Object.fromEntries([...formData].filter(([, v]) => v !== ""))
   return profileFormSchema.safeParse({
-    fullName: formData.get("fullName") ?? undefined,
-    phoneCountry: formData.get("phoneCountry") || undefined,
-    phoneNumber: formData.get("phoneNumber") ?? undefined,
-    avatarUrl: formData.get("avatarUrl") || undefined,
-    role: formData.get("role") || undefined,
-    investorType: formData.get("investorType") || undefined,
-    specialty: formData.get("specialty") || undefined,
+    ...single,
+    investmentSectors: formData.getAll("investmentSectors"),
+    lookingFor: formData.getAll("lookingFor"),
   })
 }
 
@@ -46,18 +44,31 @@ async function persistProfile(formData: FormData, { markOnboarded }: { markOnboa
   const userId = claimsData?.claims?.sub
   if (!userId) redirect(ROUTES.landing)
 
+  const { data: current, error: readError } = await supabase
+    .from("profiles")
+    .select("google_avatar_url, onboarded_at, terms_accepted_at")
+    .eq("id", userId)
+    .maybeSingle()
+  if (readError || !current) {
+    return { ok: false, message: "Could not save. Please try again." } satisfies ProfileFormState
+  }
+
+  const needsConsent = !current.terms_accepted_at
+  if (needsConsent && formData.get("consent") !== "on") {
+    return {
+      ok: false,
+      message: INVALID,
+      fieldErrors: { consent: "Please agree to continue." },
+    } satisfies ProfileFormState
+  }
+
   // Photo must be the member's own upload or their Google photo.
   const { avatar_url } = parsed.data
   const ownUpload =
     avatar_url?.startsWith(avatarFolderUrl(publicEnv.NEXT_PUBLIC_SUPABASE_URL, userId)) &&
     !avatar_url.includes("..")
   if (avatar_url && !ownUpload) {
-    const { data: current } = await supabase
-      .from("profiles")
-      .select("google_avatar_url")
-      .eq("id", userId)
-      .maybeSingle()
-    if (avatar_url !== current?.google_avatar_url) {
+    if (avatar_url !== current.google_avatar_url) {
       return {
         ok: false,
         message: INVALID,
@@ -66,9 +77,12 @@ async function persistProfile(formData: FormData, { markOnboarded }: { markOnboa
     }
   }
 
-  const update = markOnboarded
-    ? { ...parsed.data, onboarded_at: new Date().toISOString() }
-    : parsed.data
+  const now = new Date().toISOString()
+  const update = {
+    ...parsed.data,
+    ...(needsConsent && { terms_accepted_at: now }),
+    ...(markOnboarded && !current.onboarded_at && { onboarded_at: now }),
+  }
 
   const { error } = await supabase.from("profiles").update(update).eq("id", userId)
   if (error) {
@@ -84,7 +98,7 @@ export async function completeOnboarding(
   const failure = await persistProfile(formData, { markOnboarded: true })
   if (failure) return failure
   revalidatePath("/", "layout")
-  redirect(ROUTES.home)
+  redirect(ROUTES.welcome)
 }
 
 export async function updateProfile(

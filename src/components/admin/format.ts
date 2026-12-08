@@ -1,4 +1,5 @@
-import { INVESTOR_TYPES, ROLE_META, SPECIALTIES, type MemberRole } from "@/lib/constants"
+import { ROLE_META, type MemberRole } from "@/lib/constants"
+import type { Profile } from "@/types/database"
 
 const dateFormat = new Intl.DateTimeFormat("en-IN", {
   day: "numeric",
@@ -24,15 +25,21 @@ export function formatDateTime(value: string | null) {
   return value ? `${dateTimeFormat.format(new Date(value))} IST` : "—"
 }
 
-export function roleLabel(role: MemberRole | null) {
-  return role ? ROLE_META[role].short : "—"
+export function roleLabel(role: Profile["role"]) {
+  if (!role) return "—"
+  // "mentor" remains in the DB enum but is no longer a category.
+  return ROLE_META[role as MemberRole]?.short ?? role
 }
 
-/** Investor type or associate specialty label, if any. */
-export function roleDetailLabel(investorType: string | null, specialty: string | null) {
-  if (investorType) return INVESTOR_TYPES.find((t) => t.value === investorType)?.label ?? investorType
-  if (specialty) return SPECIALTIES.find((s) => s.value === specialty)?.label ?? specialty
-  return null
+export function optionLabel(options: readonly { value: string; label: string }[], value: string) {
+  return options.find((o) => o.value === value)?.label ?? value
+}
+
+export function formatLocation(city: string | null, country: string | null) {
+  const name = country && /^[A-Z]{2}$/.test(country)
+    ? new Intl.DisplayNames(["en"], { type: "region" }).of(country)
+    : country
+  return [city, name].filter(Boolean).join(", ") || "—"
 }
 
 /** Display a stored E.164 number with a space after the country code, e.g. +91 9876543210. */

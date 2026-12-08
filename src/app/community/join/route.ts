@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server"
+import { isProfileComplete } from "@/features/profile/schema"
 import { createClient } from "@/lib/supabase/server"
 import { getServerEnv } from "@/lib/server-env"
 import { ROUTES } from "@/lib/routes"
@@ -17,11 +18,11 @@ export async function GET(request: NextRequest) {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("onboarded_at, community_joined_at")
+    .select("onboarded_at, terms_accepted_at, community_joined_at")
     .eq("id", userId)
     .maybeSingle()
 
-  if (!profile?.onboarded_at) {
+  if (!profile || !isProfileComplete(profile)) {
     return NextResponse.redirect(new URL(ROUTES.onboarding, origin))
   }
 
