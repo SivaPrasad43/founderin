@@ -1,8 +1,11 @@
-# Handoff — TASK-001 (2026-12-08)
-- Verified: `node scripts/check-profile-schema.mjs`, tsc, eslint (1 old warning in auth-panel.tsx), next build (2026-12-05).
-- Migrations 0004 + 0005 applied by user in Supabase SQL editor; REST query confirmed new columns and `promoter` role exist.
-- Auth fix: proxy forwards `/?code=` to /auth/callback (Supabase falls back to Site URL root when redirectTo isn't allow-listed). Cross-origin landing (localhost→vercel) still fails: needs `http://localhost:3001/**` in Supabase Redirect URLs. typecheck+eslint pass; curl 307 confirmed.
+# Handoff — TASK-002 (2026-12-09)
+Current: TASK-002 startup feed + investor contact requests — code done, IN_PROGRESS pending DB + manual test.
+- Plan: ~/.claude/plans/i-ll-explain-the-next-groovy-cherny-of-89546e18-c2ef-439a-bbfa-17b298dc22c2.md
+- Changed: supabase/migrations/0006_feed.sql, src/types/database.ts, src/features/{feed,requests}/, src/components/feed/, src/app/(app)/{feed,members/[id],requests}/, src/components/app/app-header.tsx, src/lib/{routes,server-env,email}.ts, .env.example, package.json (+nodemailer), scripts/check-feed-schema.mjs.
+- Verified: node scripts/check-feed-schema.mjs, check-profile-schema, tsc, eslint, next build.
+- Not verified: migration against Supabase, RLS behaviour, uploads, email delivery, UI in a browser.
+- Git: uncommitted on main.
+- Package manager: npm (pnpm not installed; package-lock.json is current).
 - Graphify: no graph, skipped.
-- Not verified: onboarding/profile UI per category in a browser, saving each category to Supabase, admin member page with new fields.
-- Git: uncommitted. AGENTS.md change and package-lock.json predate this task.
-- Next: user signs in at localhost:3001, registers/edits profile once per category; then mark TASK-001 DONE.
+- TASK-001 still needs its per-category browser check.
+Next: user runs 0006 then supabase/tests/0006_feed_rls.sql in Supabase SQL editor (expect notice "feed RLS checks passed"), sets SMTP_* + SUPABASE_SERVICE_ROLE_KEY in .env.local, then tests with founder + investor accounts: post (with image) → request → email → accept → both see phone; admin deletes a post.

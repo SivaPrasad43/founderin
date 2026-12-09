@@ -1,7 +1,7 @@
 /**
  * Supabase types. Regenerate after schema changes:
  *   pnpm db:types
- * Hand-written to match supabase/migrations/0001_profiles.sql, 0002_profile_registration.sql, 0005_registration_details.sql.
+ * Hand-written to match supabase/migrations/0001_profiles.sql, 0002_profile_registration.sql, 0005_registration_details.sql, 0006_feed.sql.
  */
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
@@ -110,8 +110,73 @@ export type Database = {
         }
         Relationships: []
       }
+      posts: {
+        Row: {
+          id: string
+          author_id: string
+          body: string
+          image_url: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          author_id: string
+          body: string
+          image_url?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          body?: string
+          image_url?: string | null
+        }
+        Relationships: []
+      }
+      contact_requests: {
+        Row: {
+          id: string
+          investor_id: string
+          member_id: string
+          note: string | null
+          status: Database["public"]["Enums"]["contact_request_status"]
+          created_at: string
+          responded_at: string | null
+        }
+        Insert: {
+          investor_id: string
+          member_id: string
+          note?: string | null
+        }
+        Update: {
+          status?: Database["public"]["Enums"]["contact_request_status"]
+        }
+        Relationships: []
+      }
     }
-    Views: Record<string, never>
+    Views: {
+      member_cards: {
+        Row: {
+          id: string
+          full_name: string | null
+          avatar_url: string | null
+          role: Database["public"]["Enums"]["member_role"] | null
+          city: string | null
+          country: string | null
+          business_name: string | null
+          industry: string | null
+          business_stage: string | null
+          business_about: string | null
+          website: string | null
+          organisation: string | null
+          investment_sectors: string[] | null
+          specialty: string | null
+          linkedin_url: string | null
+          onboarded_at: string | null
+        }
+        Relationships: []
+      }
+    }
     Functions: {
       is_admin: {
         Args: Record<string, never>
@@ -121,12 +186,28 @@ export type Database = {
         Args: Record<string, never>
         Returns: Json
       }
+      is_member: {
+        Args: Record<string, never>
+        Returns: boolean
+      }
+      my_role: {
+        Args: Record<string, never>
+        Returns: Database["public"]["Enums"]["member_role"] | null
+      }
+      my_connections: {
+        Args: Record<string, never>
+        Returns: { id: string; phone: string | null }[]
+      }
     }
     Enums: {
       member_role: "founder" | "investor" | "associate" | "mentor" | "business_owner" | "aspiring_entrepreneur" | "promoter"
+      contact_request_status: "pending" | "accepted" | "declined"
     }
     CompositeTypes: Record<string, never>
   }
 }
 
 export type Profile = Database["public"]["Tables"]["profiles"]["Row"]
+export type MemberCard = Database["public"]["Views"]["member_cards"]["Row"]
+export type Post = Database["public"]["Tables"]["posts"]["Row"]
+export type ContactRequest = Database["public"]["Tables"]["contact_requests"]["Row"]

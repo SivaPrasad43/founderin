@@ -10,9 +10,12 @@ export const ROUTES = {
   welcome: "/welcome",
   terms: "/terms",
   privacy: "/privacy",
+  feed: "/feed",
+  requests: "/requests",
 } as const
 
 export const adminMemberPath = (id: string) => `${ROUTES.admin}/members/${id}`
+export const memberPath = (id: string) => `/members/${id}`
 
 /** Paths that require a signed-in user (checked optimistically in proxy). */
 export const PROTECTED_PREFIXES = [
@@ -21,6 +24,9 @@ export const PROTECTED_PREFIXES = [
   ROUTES.profile,
   ROUTES.admin,
   ROUTES.welcome,
+  ROUTES.feed,
+  ROUTES.requests,
+  "/members",
   "/community",
 ] as const
 

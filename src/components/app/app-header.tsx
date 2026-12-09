@@ -1,12 +1,13 @@
 import { Suspense } from "react"
 import Link from "next/link"
-import { DashboardSquare01Icon } from "@hugeicons/core-free-icons"
+import { DashboardSquare01Icon, News01Icon, UserAdd01Icon } from "@hugeicons/core-free-icons"
 import { Logo } from "@/components/brand/logo"
 import { Icon } from "@/components/icon"
 import { Skeleton } from "@/components/ui/skeleton"
 import { isCurrentUserAdmin } from "@/features/admin/queries"
 import { getCurrentProfile } from "@/features/profile/queries"
 import { isProfileComplete } from "@/features/profile/schema"
+import { pendingRequestCount } from "@/features/requests/queries"
 import { ROUTES } from "@/lib/routes"
 import { UserMenu } from "./user-menu"
 
@@ -29,14 +30,37 @@ async function HeaderUser() {
   const profile = await getCurrentProfile()
   if (!profile) return null
   const onboarded = isProfileComplete(profile)
-  const isAdmin = onboarded && (await isCurrentUserAdmin())
+  const [isAdmin, pending] = onboarded
+    ? await Promise.all([isCurrentUserAdmin(), pendingRequestCount(profile.id)])
+    : [false, 0]
   return (
     <div className="flex items-center gap-2 sm:gap-3">
+      {onboarded && (
+        <>
+          <Link href={ROUTES.feed} aria-label="Feed" className={NAV_LINK}>
+            <Icon icon={News01Icon} size={16} />
+            <span className="hidden sm:inline">Feed</span>
+          </Link>
+          <Link
+            href={ROUTES.requests}
+            aria-label={pending ? `Requests, ${pending} pending` : "Requests"}
+            className={`${NAV_LINK} relative`}
+          >
+            <Icon icon={UserAdd01Icon} size={16} />
+            <span className="hidden sm:inline">Requests</span>
+            {pending > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 grid min-w-5 place-items-center rounded-full bg-brand-orange px-1 text-[10px] leading-5 font-semibold text-white">
+                {pending > 9 ? "9+" : pending}
+              </span>
+            )}
+          </Link>
+        </>
+      )}
       {isAdmin && (
         <Link
           href={ROUTES.admin}
           aria-label="Dashboard"
-          className="inline-flex h-9 items-center gap-2 rounded-[3px] border border-brand-stroke bg-white px-2.5 text-[13px] font-medium text-brand-ink transition-colors hover:border-brand-blue/50 hover:text-brand-blue sm:px-3"
+          className={NAV_LINK}
         >
           <Icon icon={DashboardSquare01Icon} size={16} />
           <span className="hidden sm:inline">Dashboard</span>
@@ -52,3 +76,6 @@ async function HeaderUser() {
     </div>
   )
 }
+
+const NAV_LINK =
+  "inline-flex h-9 items-center gap-2 rounded-[3px] border border-brand-stroke bg-white px-2.5 text-[13px] font-medium text-brand-ink transition-colors hover:border-brand-blue/50 hover:text-brand-blue sm:px-3"
