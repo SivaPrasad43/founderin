@@ -118,7 +118,7 @@ export function PhoneField({ defaultValue, error }: { defaultValue?: string | nu
           aria-invalid={Boolean(error)}
           aria-describedby={error ? "phone-error" : undefined}
           className={cn(
-            "h-11 w-full min-w-0 rounded-[3px] border border-input bg-white px-3 text-[13px] text-brand-ink outline-none transition-colors placeholder:text-brand-muted/70",
+            "h-11 w-full min-w-0 rounded-[3px] border border-input bg-white px-3 text-[16px] sm:text-[13px] text-brand-ink outline-none transition-colors placeholder:text-brand-muted/70",
             "focus-visible:border-brand-blue aria-invalid:border-destructive",
           )}
         />

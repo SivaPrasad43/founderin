@@ -18,13 +18,13 @@ export function AuthPanel() {
     >
       <nav aria-label="Secondary" className="flex items-center justify-end gap-5 sm:gap-7">
         <InfoDialog kind="platform">
-          <button type="button" className="py-1 text-[11px] text-brand-ink transition-colors hover:text-brand-blue">
+          <button type="button" className="py-2.5 sm:py-1 text-[11px] text-brand-ink transition-colors hover:text-brand-blue">
             The platform
           </button>
         </InfoDialog>
         <span aria-hidden className="h-2.5 w-px bg-[#D5D6D9]" />
         <InfoDialog kind="investors">
-          <button type="button" className="py-1 text-[11px] text-brand-ink transition-colors hover:text-brand-blue">
+          <button type="button" className="py-2.5 sm:py-1 text-[11px] text-brand-ink transition-colors hover:text-brand-blue">
             For investors
           </button>
         </InfoDialog>

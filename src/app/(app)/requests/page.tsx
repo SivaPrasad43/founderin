@@ -102,7 +102,7 @@ function RequestList({
               </div>
             </header>
             {r.note && (
-              <p className="rounded-[4px] bg-brand-canvas p-3 text-[13px] whitespace-pre-line text-brand-ink">{r.note}</p>
+              <p className="rounded-[4px] bg-brand-canvas p-3 text-[13px] whitespace-pre-line break-words text-brand-ink">{r.note}</p>
             )}
             <footer>
               {r.status === "accepted" && r.phone ? (

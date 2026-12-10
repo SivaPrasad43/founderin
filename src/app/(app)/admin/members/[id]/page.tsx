@@ -116,7 +116,7 @@ async function MemberDetail({ params, searchParams }: Props) {
                 {member.business_stage ? optionLabel(BUSINESS_STAGES, member.business_stage) : "—"}
               </Field>
               <Field label="About" wide>
-                <span className="whitespace-pre-line">{member.business_about ?? "—"}</span>
+                <span className="whitespace-pre-line break-words">{member.business_about ?? "—"}</span>
               </Field>
               <Field label="Website / social" wide>
                 <ExternalLink url={member.website} />

@@ -74,7 +74,7 @@ export function AvatarCropDialog({ src, onCancel, onCropped }: AvatarCropDialogP
         }
       }}
     >
-      <DialogContent className="max-w-[440px] gap-5 rounded-[6px] p-5 sm:p-6">
+      <DialogContent className="sm:max-w-[440px] gap-5 rounded-[6px] p-5 sm:p-6">
         <DialogHeader>
           <DialogTitle className="text-[16px] font-medium text-brand-ink">Crop your photo</DialogTitle>
           <DialogDescription className="text-[12px] text-brand-muted">

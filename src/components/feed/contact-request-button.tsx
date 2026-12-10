@@ -49,7 +49,7 @@ export function ContactRequestButton({ memberId, memberName }: { memberId: strin
             value={note}
             onChange={(e) => setNote(e.target.value)}
             maxLength={REQUEST_NOTE_MAX}
-            className="min-h-24 rounded-[3px] bg-white text-[13px] md:text-[13px]"
+            className="min-h-24 rounded-[3px] bg-white text-[16px] sm:text-[13px]"
           />
           <div className="flex items-center justify-between gap-3">
             <span className="text-[11px] text-brand-muted">

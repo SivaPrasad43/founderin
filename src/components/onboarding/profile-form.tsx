@@ -221,7 +221,7 @@ export function ProfileForm({ action, submitLabel, userId, email, profile }: Pro
               maxLength={BUSINESS_ABOUT_MAX}
               aria-invalid={Boolean(errors.businessAbout)}
               aria-describedby="businessAbout-hint"
-              className="min-h-24 rounded-[3px] bg-white text-[13px] md:text-[13px]"
+              className="min-h-24 rounded-[3px] bg-white text-[16px] sm:text-[13px]"
             />
             <p
               id="businessAbout-hint"
@@ -369,7 +369,7 @@ function TextField({
         type="text"
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${name}-error` : undefined}
-        className="h-11 w-full rounded-[3px] border border-input bg-white px-3 text-[13px] text-brand-ink outline-none transition-colors read-only:bg-brand-canvas read-only:text-brand-muted focus-visible:border-brand-blue aria-invalid:border-destructive"
+        className="h-11 w-full rounded-[3px] border border-input bg-white px-3 text-[16px] sm:text-[13px] text-brand-ink outline-none transition-colors read-only:bg-brand-canvas read-only:text-brand-muted focus-visible:border-brand-blue aria-invalid:border-destructive"
         {...props}
       />
       {error && (

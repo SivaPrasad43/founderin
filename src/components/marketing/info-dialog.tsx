@@ -23,7 +23,7 @@ export function InfoDialog({
   return (
     <Dialog>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="gap-0 rounded-[5px] p-8 sm:max-w-[500px] sm:p-11">
+      <DialogContent className="gap-0 rounded-[5px] p-6 sm:max-w-[500px] sm:p-11">
         <Eyebrow className="mb-4">{content.label}</Eyebrow>
         <DialogTitle className="mb-3.5 text-[30px] leading-[1.1] font-medium tracking-[-0.055em] sm:text-[36px]">
           {content.heading}

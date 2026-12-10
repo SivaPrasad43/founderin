@@ -1,4 +1,8 @@
 # Tasks
+## TASK-007 — Mobile polish pass — IN_PROGRESS
+Objective (user, 2026-12-10): make the whole app good on mobile.
+Acceptance: no horizontal overflow at 375px; dialogs keep side margins; text inputs >=16px on mobile (no iOS focus zoom); long text wraps in cards; usable tap targets.
+Done (uncommitted, class-only): avatar-crop-dialog, phone-field, profile-form, contact-request-button, post-composer, requests/members/admin-member pages (break-words), auth-panel, (app)/layout footer, info-dialog. Verified: tsc, eslint (changed files). Pending: browser check at 375px + real iPhone.
 ## TASK-006 — Lock investor category after registration — IN_PROGRESS
 Objective (user, 2026-12-10): registered members can't switch to/from investor; others switch among non-investor categories; admin changes category from /admin/members/[id].
 Acceptance: DB trigger enforces lock (admins + server callers exempt); profile form disables locked options + hint; action returns friendly error; admin RPC clears other-category fields + cancels pending requests; admin role select with confirm.

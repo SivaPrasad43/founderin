@@ -80,7 +80,7 @@ export function PostComposer({ userId, post, onDone }: PostComposerProps) {
         value={body}
         onChange={(e) => setBody(e.target.value)}
         maxLength={POST_BODY_MAX}
-        className="min-h-28 rounded-[3px] bg-white text-[14px] md:text-[14px]"
+        className="min-h-28 rounded-[3px] bg-white text-[16px] sm:text-[14px]"
       />
       {imageUrl && (
         <div className="relative w-fit">

@@ -1,5 +1,5 @@
 # Handoff (2026-12-10)
-Current: TASK-006 lock investor category (code done, uncommitted) on top of TASK-005 investor copy polish (code done, uncommitted). TASK-004 committed (a6d88ce).
+Current: TASK-007 mobile polish (class-only, 11 files, tsc+eslint ok, not browser-tested) on top of TASK-006 lock investor category (code done, uncommitted) on top of TASK-005 investor copy polish (code done, uncommitted). TASK-004 committed (a6d88ce).
 - TASK-005 changed: src/app/(app)/{feed,requests,welcome,home}/page.tsx, src/lib/constants.ts.
 - TASK-006 changed: supabase/migrations/0009_lock_investor_role.sql (new), supabase/tests/0009_lock_investor_role.sql (new), src/features/profile/actions.ts, src/components/onboarding/profile-form.tsx, src/features/admin/actions.ts (new), src/components/admin/role-select.tsx (new), src/app/(app)/admin/members/[id]/page.tsx, src/types/database.ts.
 - Verified: tsc, eslint on changed files, next build (2026-12-10). Not browser-tested.
