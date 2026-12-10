@@ -61,8 +61,9 @@ async function Feed({ searchParams }: Props) {
             How contact works
           </h2>
           <p className="text-[13px] leading-[18px] text-pretty text-brand-muted">
-            Founders and builders share what they&apos;re working on. Investors can request contact; phone numbers are
-            shared only when both agree.
+            {viewer.isInvestor
+              ? "Request contact from founders whose updates interest you. Phone numbers are shared only when they accept."
+              : "Founders and builders share what they're working on. Investors can request contact; phone numbers are shared only when both agree."}
           </p>
         </section>
       </aside>
@@ -102,7 +103,9 @@ async function Feed({ searchParams }: Props) {
               ? "No more posts."
               : sector
                 ? "No updates in this sector yet."
-                : "No posts yet. Be the first to share what you're building."}
+                : viewer.isInvestor
+                  ? "No founder updates yet. Check back soon."
+                  : "No posts yet. Be the first to share what you're building."}
           </p>
         )}
         <Pager basePath={basePath} page={page} hasMore={hasMore} />
@@ -159,7 +162,9 @@ function ProfileCard({
               {roleLabel(profile.role)}
             </span>
           )}
-          {profile.business_name && <p className="text-[13px] text-brand-ink">{profile.business_name}</p>}
+          {(profile.business_name || profile.organisation) && (
+            <p className="text-[13px] text-brand-ink">{profile.business_name || profile.organisation}</p>
+          )}
           {location !== "—" && (
             <p className="inline-flex items-center gap-1 text-[13px] text-brand-muted">
               <Icon icon={Location01Icon} size={14} />
@@ -168,7 +173,7 @@ function ProfileCard({
           )}
         </div>
         <div className="mt-1 grid w-full grid-cols-2 gap-2 border-t border-brand-stroke pt-3">
-          <Stat value={requestCount} label="Requests" />
+          <Stat value={requestCount} label={viewer.isInvestor ? "Sent" : "Requests"} />
           <Stat value={viewer.phones.size} label="Connected" />
         </div>
       </div>
@@ -228,7 +233,7 @@ function RecentIntroductions({ rows, viewerId }: { rows: RequestRow[]; viewerId:
             <li key={r.id} className="flex items-center justify-between gap-2 rounded-[10px] bg-brand-canvas p-2.5">
               <div className="grid min-w-0">
                 <span className="truncate text-[14px] font-semibold text-brand-ink">
-                  {r.other?.business_name || r.other?.full_name || "Member"}
+                  {r.other?.business_name || r.other?.organisation || r.other?.full_name || "Member"}
                 </span>
                 <span className="text-[13px] text-brand-muted">{introStatus(r, viewerId)}</span>
               </div>

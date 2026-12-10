@@ -1,10 +1,13 @@
 import { Suspense } from "react"
 import type { Metadata } from "next"
+import Link from "next/link"
 import { PageIntro } from "@/components/app/page-intro"
+import { BTN_PRIMARY } from "@/components/feed/styles"
 import { CommunityCard } from "@/components/home/community-card"
 import { RoadmapList } from "@/components/home/roadmap-list"
 import { Skeleton } from "@/components/ui/skeleton"
 import { requireOnboardedProfile } from "@/features/profile/queries"
+import { ROUTES } from "@/lib/routes"
 
 export const metadata: Metadata = { title: "Member home" }
 
@@ -34,6 +37,11 @@ async function MemberArea() {
         }
         description="You're one of the first people here. Join the community and help shape what FounderIn becomes."
       />
+      {profile.role === "investor" && (
+        <Link href={ROUTES.feed} className={`${BTN_PRIMARY} mb-6`}>
+          Browse founder updates
+        </Link>
+      )}
       <CommunityCard joinedAt={profile.community_joined_at} />
     </div>
   )

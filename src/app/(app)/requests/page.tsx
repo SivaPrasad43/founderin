@@ -16,16 +16,7 @@ export const metadata: Metadata = { title: "Contact requests" }
 export default function RequestsPage() {
   return (
     <div className="mx-auto max-w-2xl">
-      <PageIntro
-        eyebrow="Connections"
-        title={
-          <>
-            Contact requests<span className="text-brand-orange">.</span>
-          </>
-        }
-        description="When you accept a request, you and the investor can see each other's phone number."
-      />
-      <Suspense fallback={<Skeleton className="h-64 rounded-[6px]" />}>
+      <Suspense fallback={<Skeleton className="h-96 rounded-[6px]" />}>
         <Requests />
       </Suspense>
     </div>
@@ -36,6 +27,19 @@ async function Requests() {
   const [{ isInvestor }, { received, sent }] = await Promise.all([getViewer(), listRequests()])
   return (
     <div className="grid gap-8">
+      <PageIntro
+        eyebrow="Connections"
+        title={
+          <>
+            Contact requests<span className="text-brand-orange">.</span>
+          </>
+        }
+        description={
+          isInvestor
+            ? "When a founder accepts your request, you'll both see each other's phone number."
+            : "When you accept a request, you and the investor can see each other's phone number."
+        }
+      />
       {(!isInvestor || received.length > 0) && (
         <RequestList title="Received" rows={received} empty="No requests yet. Investors can request contact from your posts or profile." mine={false} />
       )}

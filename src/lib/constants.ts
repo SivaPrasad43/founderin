@@ -102,7 +102,7 @@ export const INFO_DIALOGS = {
     label: "For investors / 02",
     heading: "Discover what’s being built.",
     description:
-      "FounderIn aims to help investors find emerging startups through founder updates, structured company profiles, and evidence of progress. Investor discovery features are planned; this page does not imply an existing investor network.",
+      "FounderIn helps investors find emerging businesses through founder updates. Browse the community feed and request contact; phone numbers are shared only when the founder accepts. Investor membership is self-declared and not verified.",
   },
 } as const
 
@@ -118,9 +118,9 @@ export const ROADMAP = [
     description: "A structured home for what you're building — team, traction, milestones.",
   },
   {
-    status: "planned",
+    status: "live",
     title: "Journey updates",
-    description: "Document progress publicly and build a visible track record.",
+    description: "Share progress on the community feed.",
   },
   {
     status: "planned",
