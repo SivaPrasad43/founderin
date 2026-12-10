@@ -6,7 +6,7 @@ import { BTN } from "./styles"
 /** Newer / Older links for a page-numbered list. */
 export function Pager({ basePath, page, hasMore }: { basePath: string; page: number; hasMore: boolean }) {
   if (page <= 1 && !hasMore) return null
-  const href = (p: number) => (p <= 1 ? basePath : `${basePath}?page=${p}`)
+  const href = (p: number) => (p <= 1 ? basePath : `${basePath}${basePath.includes("?") ? "&" : "?"}page=${p}`)
   return (
     <nav aria-label="Pagination" className="flex justify-between gap-3">
       {page > 1 ? (

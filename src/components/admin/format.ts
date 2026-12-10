@@ -48,3 +48,24 @@ export function formatPhone(phone: string | null) {
   const m = /^\+(91)(\d{10})$/.exec(phone)
   return m ? `+${m[1]} ${m[2]}` : phone
 }
+
+const relativeFormat = new Intl.RelativeTimeFormat("en", { numeric: "auto", style: "short" })
+const RELATIVE_STEPS: [Intl.RelativeTimeFormatUnit, number][] = [
+  ["second", 60],
+  ["minute", 60],
+  ["hour", 24],
+  ["day", 7],
+  ["week", 4.35],
+  ["month", 12],
+  ["year", Infinity],
+]
+
+/** "5 min. ago", "yesterday", "3 wk. ago". */
+export function timeAgo(value: string, now = Date.now()) {
+  let diff = (new Date(value).getTime() - now) / 1000
+  for (const [unit, size] of RELATIVE_STEPS) {
+    if (Math.abs(diff) < size) return relativeFormat.format(Math.round(diff), unit)
+    diff /= size
+  }
+  return relativeFormat.format(Math.round(diff), "year")
+}

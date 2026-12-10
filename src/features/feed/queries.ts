@@ -18,12 +18,19 @@ export async function getMemberCards(ids: string[]) {
   return new Map(data.map((card) => [card.id, card]))
 }
 
-/** Newest first. `authorId` limits to one member's posts. */
-export async function listPosts({ page, authorId }: { page: number; authorId?: string }) {
+/** Newest first. `authorId` limits to one member's posts; `industry` to posts by members in that industry. */
+export async function listPosts({ page, authorId, industry }: { page: number; authorId?: string; industry?: string }) {
   await requireOnboardedProfile()
   const supabase = await createClient()
   let query = supabase.from("posts").select("*")
   if (authorId) query = query.eq("author_id", authorId)
+  if (industry) {
+    // shortcut: ids go in the URL, fine for hundreds of members per industry; move to a view/RPC join past that.
+    const { data: members, error } = await supabase.from("member_cards").select("id").eq("industry", industry)
+    if (error) throw new Error(`Failed to load members: ${error.message}`)
+    if (!members.length) return { posts: [] as FeedPost[], hasMore: false }
+    query = query.in("author_id", members.map((m) => m.id))
+  }
   const from = (page - 1) * FEED_PAGE_SIZE
   // One extra row tells us whether there is a next page, without a count query.
   const { data, error } = await query

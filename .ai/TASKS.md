@@ -1,4 +1,7 @@
 # Tasks
+## TASK-004 — Feed UI from user's mockup (founderin._community_feed.html) — IN_PROGRESS
+Decisions (user, 2026-12-10): keep blue brand colours/fonts; leave out features with no data (views, bookmarks, follow, traction tiles, header search).
+Done: 3-rail feed (profile card w/ requests+connected stats, how-contact card | title, sector chips filtering by author industry via ?sector=, StartPost, PostCard w/ sector chip + see-more | recent introductions from contact_requests, active builders from page authors). listPosts gains `industry`; Pager appends page with & when basePath has a query. Verified: tsc, eslint, next build. Pending: browser check by user.
 ## TASK-003 — Startup profiles — CANCELLED (2026-12-09)
 Superseded: a startup is the founder's registration business; investors discover via the feed only. Startup code reverted (it was uncommitted). Live DB still has the empty `startups` table + `posts.startup_id` until supabase/migrations/0008_drop_startups.sql is run (MCP apply_migration was declined; run it in the SQL editor).
 ## TASK-002 — Startup feed + investor contact requests — IN_PROGRESS

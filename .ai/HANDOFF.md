@@ -1,4 +1,6 @@
-# Handoff (2026-12-09)
+# Handoff (2026-12-10)
+TASK-004 feed redesign to user's mockup (blue brand, real data only): code done, uncommitted. Changed: src/app/(app)/feed/page.tsx, src/components/feed/{post-card,start-post,expandable-text,pager,styles}.tsx, src/features/feed/queries.ts (industry filter), src/components/admin/format.ts (timeAgo). Verified tsc/eslint/build; not browser-tested.
+Auth note: Supabase redirect allowlist now has http://localhost:3000/** (user added).
 Current: TASK-002 (feed + contact requests) is committed (c012310). TASK-003 startups was cancelled and its code reverted.
 - Changed (uncommitted): supabase/migrations/0008_drop_startups.sql (new), .ai/*.
 - Verified: next build, tsc after revert; eslint (old auth-panel warning only).
