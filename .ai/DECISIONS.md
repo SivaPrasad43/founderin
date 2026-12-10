@@ -8,3 +8,6 @@
 - Only investors request contact (self-selected role, no verification yet). One request per investor→member, ever; optional note ≤300; decline is final.
 - Accept = mutual phone reveal (Call/WhatsApp). In-app /requests inbox + email via the SMTP account used by Supabase Auth.
 - Authors edit/delete own posts; admins delete any. Feed visible to any registered member.
+
+## 2026-12-09 — Startup = founder's registration business; investors discover via feed only
+No separate startup profiles or directory for now (PRD FR-04/FR-09 deferred). Revisit when an Explore/directory is wanted.

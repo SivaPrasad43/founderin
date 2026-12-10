@@ -1,4 +1,6 @@
 # Tasks
+## TASK-003 — Startup profiles — CANCELLED (2026-12-09)
+Superseded: a startup is the founder's registration business; investors discover via the feed only. Startup code reverted (it was uncommitted). Live DB still has the empty `startups` table + `posts.startup_id` until supabase/migrations/0008_drop_startups.sql is run (MCP apply_migration was declined; run it in the SQL editor).
 ## TASK-002 — Startup feed + investor contact requests — IN_PROGRESS
 Objective: non-investors post text + optional image to /feed; members browse feed and /members/[id]; investors send one contact request per member (optional note); on accept both see each other's phone; in-app /requests inbox + email (SMTP) on request/accept; authors edit/delete, admins delete.
 Plan: ~/.claude/plans/i-ll-explain-the-next-groovy-cherny-of-89546e18-c2ef-439a-bbfa-17b298dc22c2.md
