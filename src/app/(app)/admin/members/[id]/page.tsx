@@ -9,6 +9,7 @@ import {
   optionLabel,
   roleLabel,
 } from "@/components/admin/format"
+import { RoleSelect } from "@/components/admin/role-select"
 import { StatusBadge } from "@/components/admin/status-badge"
 import { MemberAvatar } from "@/components/app/user-menu"
 import { Icon } from "@/components/icon"
@@ -62,9 +63,13 @@ async function MemberDetail({ params, searchParams }: Props) {
           <MemberAvatar name={name} avatarUrl={member.avatar_url} className="size-20 sm:size-16" />
           <div className="grid min-w-0 flex-1 justify-items-center gap-1 sm:justify-items-start">
             <h1 className="max-w-full truncate text-[20px] font-[450] text-brand-ink">{name}</h1>
-            <p className="max-w-full truncate text-[13px] text-brand-muted">
-              {member.role ? roleLabel(member.role) : "No role yet"}
-            </p>
+            {member.onboarded_at && member.role ? (
+              <RoleSelect memberId={member.id} role={member.role} />
+            ) : (
+              <p className="max-w-full truncate text-[13px] text-brand-muted">
+                {member.role ? roleLabel(member.role) : "No role yet"}
+              </p>
+            )}
           </div>
           <StatusBadge registered={Boolean(member.onboarded_at)} />
         </header>

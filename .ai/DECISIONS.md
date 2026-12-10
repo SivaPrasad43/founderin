@@ -11,3 +11,6 @@
 
 ## 2026-12-09 — Startup = founder's registration business; investors discover via feed only
 No separate startup profiles or directory for now (PRD FR-04/FR-09 deferred). Revisit when an Explore/directory is wanted.
+
+## 2026-12-10 — Investor category locked after registration
+Both ways (no self-switch to or from investor once onboarded). Only an admin changes it, from /admin/members/[id] (admin_set_member_role clears the other category's fields and cancels pending requests involved). Other categories switch freely. Enforced by DB trigger (0009).

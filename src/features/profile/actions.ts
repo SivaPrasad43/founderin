@@ -46,11 +46,21 @@ async function persistProfile(formData: FormData, { markOnboarded }: { markOnboa
 
   const { data: current, error: readError } = await supabase
     .from("profiles")
-    .select("google_avatar_url, onboarded_at, terms_accepted_at")
+    .select("google_avatar_url, onboarded_at, terms_accepted_at, role")
     .eq("id", userId)
     .maybeSingle()
   if (readError || !current) {
     return { ok: false, message: "Could not save. Please try again." } satisfies ProfileFormState
+  }
+
+  // Mirrors the profiles_lock_investor_role trigger (0009): friendly error instead of a failed save.
+  const role = parsed.data.role
+  if (current.onboarded_at && current.role !== role && (current.role === "investor" || role === "investor")) {
+    return {
+      ok: false,
+      message: INVALID,
+      fieldErrors: { role: "Contact the FounderIn team to change to or from Investor." },
+    } satisfies ProfileFormState
   }
 
   const needsConsent = !current.terms_accepted_at

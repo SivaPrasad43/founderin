@@ -68,6 +68,10 @@ export function ProfileForm({ action, submitLabel, userId, email, profile }: Pro
   const [uploading, setUploading] = useState(false)
   const countries = useCountries()
   const errors = state.fieldErrors ?? {}
+  // Registered members can't switch to or from investor (DB trigger 0009); only admins can.
+  const roleLocked = Boolean(profile.onboarded_at)
+  const isLockedOption = (value: MemberRole) =>
+    roleLocked && (profile.role === "investor") !== (value === "investor")
 
   useEffect(() => {
     if (!state.message) return
@@ -140,6 +144,7 @@ export function ProfileForm({ action, submitLabel, userId, email, profile }: Pro
         >
           {MEMBER_ROLES.map((value) => {
             const meta = ROLE_META[value]
+            const disabled = isLockedOption(value)
             return (
               <label
                 key={value}
@@ -148,6 +153,7 @@ export function ProfileForm({ action, submitLabel, userId, email, profile }: Pro
                   "group relative flex cursor-pointer items-start gap-3 rounded-[4px] border border-input bg-white p-4 transition-colors",
                   "hover:border-brand-blue/50 has-[[data-state=checked]]:border-brand-blue has-[[data-state=checked]]:bg-brand-tint",
                   "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-orange",
+                  disabled && "cursor-not-allowed opacity-50 hover:border-input",
                 )}
               >
                 <span className="grid size-9 shrink-0 place-items-center rounded-[4px] bg-brand-canvas text-brand-ink transition-colors group-has-[[data-state=checked]]:bg-brand-blue group-has-[[data-state=checked]]:text-white">
@@ -157,11 +163,21 @@ export function ProfileForm({ action, submitLabel, userId, email, profile }: Pro
                   <span className="text-[13px] font-medium text-brand-ink">{meta.label}</span>
                   <span className="text-[12px] leading-snug text-brand-muted">{meta.description}</span>
                 </span>
-                <RadioGroupItem id={`role-${value}`} value={value} className="mt-0.5 focus-visible:ring-0" />
+                <RadioGroupItem
+                  id={`role-${value}`}
+                  value={value}
+                  disabled={disabled}
+                  className="mt-0.5 focus-visible:ring-0"
+                />
               </label>
             )
           })}
         </RadioGroup>
+        <p className="text-[12px] text-brand-muted">
+          {roleLocked
+            ? "To change to or from Investor, contact the FounderIn team."
+            : "After you register, only the FounderIn team can switch you to or from Investor."}
+        </p>
         {errors.role && (
           <p id="role-error" className="text-[12px] text-destructive">
             {errors.role}

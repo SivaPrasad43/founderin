@@ -186,6 +186,10 @@ export type Database = {
         Args: Record<string, never>
         Returns: Json
       }
+      admin_set_member_role: {
+        Args: { target: string; new_role: Database["public"]["Enums"]["member_role"] }
+        Returns: undefined
+      }
       is_member: {
         Args: Record<string, never>
         Returns: boolean

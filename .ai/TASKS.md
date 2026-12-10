@@ -1,5 +1,16 @@
 # Tasks
-## TASK-004 — Feed UI from user's mockup (founderin._community_feed.html) — IN_PROGRESS
+## TASK-006 — Lock investor category after registration — IN_PROGRESS
+Objective (user, 2026-12-10): registered members can't switch to/from investor; others switch among non-investor categories; admin changes category from /admin/members/[id].
+Acceptance: DB trigger enforces lock (admins + server callers exempt); profile form disables locked options + hint; action returns friendly error; admin RPC clears other-category fields + cancels pending requests; admin role select with confirm.
+Plan: ~/.claude/plans/lets-make-the-investor-dynamic-forest-of-45b6107e-70e3-44b7-a889-509d3941cc00.md
+Done (uncommitted): supabase/migrations/0009_lock_investor_role.sql (APPLIED to live DB via MCP 2026-12-10; functions + trigger + grants confirmed), supabase/tests/0009_lock_investor_role.sql (passed against live DB inside a rolled-back transaction, 2026-12-10), profile actions + form lock, features/admin/actions.ts, components/admin/role-select.tsx, admin member page, types. Verified: tsc, eslint, next build.
+Pending: browser check (investor/founder /profile, admin switch).
+## TASK-005 — Investor flow polish + copy fixes — IN_PROGRESS
+Objective (user, 2026-12-10): make investor flow right via copy/landing polish only; keep phone sharing (no chat/directory/withdraw/sector match).
+Acceptance: investor-aware copy on feed (empty state, contact panel, profile card org + "Sent"), /requests description, /welcome + /home link to feed, landing investor text + roadmap no longer say discovery is only planned.
+Plan: ~/.claude/plans/lets-make-the-investor-dynamic-forest-of-45b6107e-70e3-44b7-a889-509d3941cc00.md
+Done (uncommitted): feed/page.tsx, requests/page.tsx (PageIntro moved inside Suspense), welcome/page.tsx, home/page.tsx, lib/constants.ts. Verified: tsc, eslint (changed files), next build. Pending: browser check as investor + founder.
+## TASK-004 — Feed UI from user's mockup (founderin._community_feed.html) — DONE (committed a6d88ce; browser check pending)
 Decisions (user, 2026-12-10): keep blue brand colours/fonts; leave out features with no data (views, bookmarks, follow, traction tiles, header search).
 Done: 3-rail feed (profile card w/ requests+connected stats, how-contact card | title, sector chips filtering by author industry via ?sector=, StartPost, PostCard w/ sector chip + see-more | recent introductions from contact_requests, active builders from page authors). listPosts gains `industry`; Pager appends page with & when basePath has a query. Verified: tsc, eslint, next build. Pending: browser check by user.
 ## TASK-003 — Startup profiles — CANCELLED (2026-12-09)
